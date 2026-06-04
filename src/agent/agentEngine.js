@@ -1,4 +1,4 @@
-// agentEngine.js — pure state machine, no side effects.
+// agentEngine.js — pure  state machine, no side effects.
 //
 // processEvent(state, event) returns:
 //   { messages, formUpdates, nextStep }
