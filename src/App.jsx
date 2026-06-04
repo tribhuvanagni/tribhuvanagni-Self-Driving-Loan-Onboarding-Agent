@@ -17,7 +17,6 @@ function reducer(state, action) {
       const { engineResult } = action;
       const newForm = { ...state.form };
 
-      // Merge form updates — only fields present in formUpdates are touched.
       Object.entries(engineResult.formUpdates).forEach(([key, update]) => {
         newForm[key] = { ...newForm[key], ...update };
       });
@@ -39,10 +38,12 @@ function reducer(state, action) {
       };
     }
     case 'UPDATE_FIELD': {
-      // User edits a form field directly.
       const newForm = { ...state.form };
       newForm[action.key] = { ...newForm[action.key], value: action.value };
       return { ...state, form: newForm };
+    }
+    case 'RESET': {
+      return getInitialState();
     }
     default:
       return state;
@@ -54,13 +55,11 @@ function reducer(state, action) {
 export default function App() {
   const [state, dispatch] = useReducer(reducer, null, () => getInitialState());
 
-  // stateRef keeps the latest state so setTimeout closures can read it without stale captures.
   const stateRef = useRef(state);
   useEffect(() => {
     stateRef.current = state;
   }, [state]);
 
-  // Run the agent: show typing indicator, wait ~700-1000ms, then apply result.
   const runAgentStep = useCallback((event) => {
     dispatch({ type: 'SET_TYPING', value: true });
     const delay = 700 + Math.floor(Math.random() * 300);
@@ -70,7 +69,6 @@ export default function App() {
     }, delay);
   }, []);
 
-  // On first mount, trigger the START greeting.
   const started = useRef(false);
   useEffect(() => {
     if (started.current) return;
@@ -78,7 +76,6 @@ export default function App() {
     runAgentStep({ value: '' });
   }, [runAgentStep]);
 
-  // Called when the user submits a text message.
   const handleUserMessage = useCallback((text) => {
     if (!text.trim()) return;
     const userMsg = { id: Date.now(), role: 'user', text: text.trim() };
@@ -86,7 +83,6 @@ export default function App() {
     runAgentStep({ value: text.trim() });
   }, [runAgentStep]);
 
-  // Called when the user clicks an action button.
   const handleAction = useCallback((actionKey) => {
     const labels = {
       uploadItr:  'Upload ITR (mock)',
@@ -101,10 +97,18 @@ export default function App() {
     runAgentStep({ value: actionKey });
   }, [runAgentStep]);
 
-  // Called when the user edits a form field directly.
   const handleFieldEdit = useCallback((key, value) => {
     dispatch({ type: 'UPDATE_FIELD', key, value });
   }, []);
+
+  // Reset clears everything and re-triggers the agent greeting.
+  const handleReset = useCallback(() => {
+    dispatch({ type: 'RESET' });
+    started.current = false;
+    setTimeout(() => {
+      runAgentStep({ value: '' });
+    }, 100);
+  }, [runAgentStep]);
 
   return (
     <div className="app-layout">
@@ -122,6 +126,7 @@ export default function App() {
           step={state.step}
           onUserMessage={handleUserMessage}
           onAction={handleAction}
+          onReset={handleReset}
         />
         <FormPanel
           form={state.form}
