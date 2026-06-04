@@ -541,3 +541,20 @@ body {
     grid-column: 1;
   }
 }
+
+/* ── Reset button ───────────────────────────────────────────────────────────── */
+.reset-btn {
+  margin-left: auto;
+  background: none;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  padding: 4px 10px;
+  font-size: 0.8rem;
+  cursor: pointer;
+  color: #666;
+}
+
+.reset-btn:hover {
+  background: #f0f0f0;
+  color: #333;
+}
