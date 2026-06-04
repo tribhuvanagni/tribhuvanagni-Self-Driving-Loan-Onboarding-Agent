@@ -2,6 +2,7 @@
   "name": "neenv-loan-agent",
   "version": "1.0.0",
   "private": true,
+  "homepage": "https://zingy-naiad-1c2648.netlify.app",
   "scripts": {
     "dev": "vite",
     "build": "vite build",
