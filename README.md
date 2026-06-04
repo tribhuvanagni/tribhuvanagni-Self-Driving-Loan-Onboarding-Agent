@@ -4,7 +4,7 @@ A working prototype built for the Neenv tech assignment. The idea is simple: ins
 
 Two rules guided every decision while building this:
 
-- **The agent always leads.** It tells you what it needs next. You never have to guess the next step.
+- **The agent always leads.*** It tells you what it needs next. You never have to guess the next step.
 - **The agent never guesses.** If a field's data isn't available, it says so and writes "Not available". A blank field is honest. A made-up number in a loan application is a liability.
 
 **Live demo:** https://zingy-naiad-1c2648.netlify.app
